@@ -4,14 +4,14 @@ Add Canyon to your application's `Cargo.toml`. Choose at least one SQL backend; 
 
 ```toml
 [dependencies]
-canyon_sql = { version = "0.5.1", features = ["postgres"] }
+canyon_sql = { version = "0.7.0", features = ["postgres"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 The other choices are `mysql` and `mssql`. If one application talks to several kinds of database, enable more than one:
 
 ```toml
-canyon_sql = { version = "0.5.1", features = ["postgres", "mysql", "mssql"] }
+canyon_sql = { version = "0.7.0", features = ["postgres", "mysql", "mssql"] }
 ```
 
 > **At least one backend is required.** Canyon has no default SQL backend; omitting all three features produces a compile-time error.
@@ -33,6 +33,6 @@ async fn main() -> CanyonResult<()> {
 
 `Canyon::init()` reads the configuration and opens the pools. Calling it again does not replace an initialized instance. Run it before a generated query method.
 
-> **A shorter `main`:** `#[canyon_sql::main]` creates the Tokio runtime and initializes Canyon before the function body. Use it only on a function named `main`. Unlike the explicit form above, it panics if initialization fails.
+> **A shorter `main`:** `#[canyon_sql::main]` creates the Tokio runtime and initializes Canyon before the function body. Use it only on a function named `main`. If initialization fails, it prints the error and exits with code 1; the explicit form above lets you handle the error yourself. With the `migrations` feature, it also runs the [migrations](../the_migrations.md).
 
 Next, [configure a datasource](./the_configuration_file.md) and [prepare a table](./configuring_the_database.md) for the first query.

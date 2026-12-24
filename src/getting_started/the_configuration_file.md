@@ -91,6 +91,19 @@ Set `mssql_tls` under `[canyon_sql.datasources.properties]`:
 
 > **Only for local tests:** The repository's Docker fixture uses `"disabled"`. For a server outside a controlled test environment, use a valid certificate and `"required"`.
 
+## Migrations
+
+Each datasource turns [migrations](../the_migrations.md) on or off for itself. Missing means off. The short form takes every default:
+
+```toml
+[canyon_sql.datasources.properties]
+host = "localhost"
+db_name = "app"
+migrations = "enabled"
+```
+
+`"disabled"` turns them off. To change how they run (at startup or not, changes that lose data, renames, ...), write `migrations` as a table. Every setting, with its default and an example, is in [Migration settings](../migrations/settings.md).
+
 ## Credentials are application secrets
 
 > **Keep credentials private:** The values above are examples. A real `canyon.toml` contains credentials; do not publish it or commit production passwords. Arrange file permissions and deployment accordingly.

@@ -49,7 +49,7 @@ If you depend on `canyon_core` directly, `canyon_core::row::RowExt` provides ind
 
 - `get_postgres`, `get_mysql`, and `get_mssql` read required values.
 - Their `_opt` counterparts read nullable values.
-- `columns()` returns each column's name and backend-specific `ColumnType`, useful when inspecting an unfamiliar result shape.
+- `columns()` returns each column's name and its driver type, a `NativeColumnType` (`Postgres`, `SqlServer`, or `MySQL`), useful when inspecting an unfamiliar result shape.
 
 These getters return `CanyonResult`. Missing columns and incompatible types are errors. Required getters also reject `NULL`; the `_opt` getters represent it as `None`. Use a `CanyonMapper` model for an ordinary row.
 

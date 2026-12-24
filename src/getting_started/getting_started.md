@@ -10,4 +10,4 @@ To get a query running, you need:
 
 Once those three pieces are in place, call `Canyon::init().await?` to open the connection pools. Then `Team::find_all().await?` can read your table.
 
-> **Already have a database?** Use its connection details and an existing table. You do not need Canyon's experimental migrations feature.
+> **Already have a database?** Use its connection details and an existing table. Canyon's [migrations](../the_migrations.md) are optional.
