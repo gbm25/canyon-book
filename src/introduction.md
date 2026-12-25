@@ -14,9 +14,9 @@ Canyon is asynchronous and supports PostgreSQL, MySQL, and SQL Server. You can e
 
 ## How to read this book
 
-We'll connect to PostgreSQL, define a `Team`, and use it to read and write rows. Once that works, we'll add relationships and build queries that go beyond the generated methods. Later chapters cover errors, direct SQL, and repository adapters. Examples target Canyon-SQL 0.5.1.
+We'll connect to PostgreSQL, define a `Team`, and use it to read and write rows. Once that works, we'll add relationships and build queries that go beyond the generated methods. Later chapters cover errors, direct SQL, and repository adapters. Examples target Canyon-SQL 0.7.0.
 
-> **Before you start:** Create the tables with your usual schema tool. Canyon's `migrations` feature is [experimental and incomplete](./the_migrations.md); none of the examples depend on it.
+> **Before you start:** The examples read and write tables that already exist. Create them with your usual schema tool, or let Canyon's [migrations](./the_migrations.md) create them from your entities.
 
 > **New to async Rust?** The [Async Book](https://rust-lang.github.io/async-book/) is useful background. You need not know how Canyon's procedural macros are implemented, but their generated code is still Rust: traits must be in scope, types must match, and a database error is not an absent row.
 

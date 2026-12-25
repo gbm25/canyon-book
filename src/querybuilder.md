@@ -45,7 +45,7 @@ For `Team`, `Fields` generates three public enums:
 - `TeamField`: a column name, such as `TeamField::name`, for ordering or a join.
 - `TeamFieldValue`: the same column with a value of its Rust field type, such as `TeamFieldValue::name("Blue".to_owned())`, for a predicate.
 
-These enums are the supported API in 0.5.1. A future major version may use typed column descriptors instead, but `Fields` is not deprecated. Multiple models can derive it in the same Rust module.
+These enums are the supported API in 0.7.0. A future major version may use typed column descriptors instead, but `Fields` is not deprecated. Multiple models can derive it in the same Rust module.
 
 ## Joins and projection
 

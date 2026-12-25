@@ -11,6 +11,6 @@ CREATE TABLE teams (
 
 The next chapter maps these columns to `Team.id: i64` and `Team.name: String`. The table is plural, while Canyon's default name for `Team` is `team`, so the model will use `#[canyon_entity(table_name = "teams")]`.
 
-Use your usual schema tool or SQL client to create the table. Canyon's normal CRUD path reads and writes existing tables; it does not create them. If you use MySQL or SQL Server instead, adapt the identity-column syntax and configure that backend's datasource.
+Use your usual schema tool or SQL client to create the table. Canyon's CRUD methods read and write existing tables; they don't create them. If you use MySQL or SQL Server instead, adapt the identity-column syntax and configure that backend's datasource.
 
-> **No migration setup is required.** Canyon's [migrations feature](../the_migrations.md) is experimental; leave it disabled for this example. Contributors who want Canyon's Docker test databases can follow [Test and contribute](../testing.md).
+> **Or let Canyon create it.** With the [migrations](../the_migrations.md) feature, Canyon creates the table from the entity when the program starts. This example doesn't need them. Contributors who want Canyon's Docker test databases can follow [Test and contribute](../testing.md).

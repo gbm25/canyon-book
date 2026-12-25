@@ -60,7 +60,7 @@ async fn main() -> CanyonResult<()> {
 Follow the loop in `main`: Canyon reads every team, then reads that team's players. Two declarations make this possible:
 
 - `#[foreign_key(references = Team::id)]` generates the Rust lookup methods.
-- `REFERENCES teams(id)` makes PostgreSQL enforce the relationship.
+- `REFERENCES teams(id)` makes PostgreSQL enforce the relationship. With [migrations](./the_migrations.md), Canyon creates this constraint from the attribute.
 
 A team with no players prints `0`. If either query or row mapping fails, `?` returns that error from `main`; the loop does not quietly skip the team.
 
